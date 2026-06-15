@@ -6,57 +6,44 @@
 <title>Major Arcana 22</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
 body{font-family:-apple-system,'Segoe UI',sans-serif;background:linear-gradient(135deg,#0c0a1e 0%,#1a1638 30%,#2d1b4e 70%,#0c0a1e 100%);color:#e8dff5;overflow-x:hidden;min-height:100vh}
 .header{text-align:center;padding:20px 16px 12px}
 .header h1{font-size:22px;font-weight:700;background:linear-gradient(135deg,#ffd700,#ffaa00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px}
 .header p{font-size:12px;color:#a89cc8;margin-top:4px}
 .share-bar{display:flex;gap:8px;justify-content:center;padding:0 16px 16px}
-.share-btn{flex:1;max-width:160px;padding:10px;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.share-btn{flex:1;max-width:160px;padding:10px;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .share-copy{background:#3a2a6a;color:#e8dff5}
-.share-copy:active{transform:scale(.96);background:#4e3a8a}
 .share-line{background:#06c755;color:#fff}
-.share-line:active{transform:scale(.96)}
 .search-wrap{padding:0 16px 12px}
 .search-box{display:flex;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:0 12px;border:1px solid rgba(255,215,0,.15)}
-.search-box:focus-within{border-color:#ffd700;box-shadow:0 0 12px rgba(255,215,0,.15)}
-.search-box svg{flex-shrink:0;opacity:.5}
+.search-box:focus-within{border-color:#ffd700}
 .search-box input{flex:1;padding:12px 8px;border:none;background:0 0;color:#e8dff5;font-size:15px;outline:0}
 .search-box input::placeholder{color:#7a6fa0}
-.categories{display:flex;gap:6px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.categories{display:flex;gap:6px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none}
 .categories::-webkit-scrollbar{display:none}
-.cat-btn{padding:6px 14px;border-radius:20px;border:1px solid rgba(255,215,0,.2);background:rgba(255,255,255,.04);color:#a89cc8;font-size:12px;white-space:nowrap;cursor:pointer;transition:all .2s;flex-shrink:0}
+.cat-btn{padding:6px 14px;border-radius:20px;border:1px solid rgba(255,215,0,.2);background:rgba(255,255,255,.04);color:#a89cc8;font-size:12px;white-space:nowrap;cursor:pointer;flex-shrink:0}
 .cat-btn.active{background:linear-gradient(135deg,#ffd700,#ffaa00);color:#0c0a1e;border-color:#ffd700;font-weight:600}
-.cat-btn:active{transform:scale(.94)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 16px 80px}
-.card{cursor:pointer;perspective:800px;height:260px}
-.card-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
-.card.flipped .card-inner{transform:rotateY(180deg)}
-.card-front,.card-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.card-front{border:1px solid rgba(255,215,0,.2);background:linear-gradient(180deg,#1e1840 0%,#2a1f50 100%)}
-.card-front .number{font-size:11px;color:#ffd700;opacity:.6;margin-bottom:4px;letter-spacing:1px}
-.card-front .card-name{font-size:15px;font-weight:600;text-align:center;color:#f0e8ff;line-height:1.3}
-.card-front .card-icon{font-size:40px;margin-bottom:8px;filter:drop-shadow(0 2px 8px rgba(255,215,0,.2))}
-.card-back{transform:rotateY(180deg);border:1px solid rgba(255,215,0,.3);background:linear-gradient(180deg,#2a1f50 0%,#1e1840 100%)}
-.card-back .meaning{font-size:11px;line-height:1.5;color:#c8bde8;text-align:center;overflow-y:auto;max-height:100%;padding:4px 0}
-.card-back .meaning-tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:9px;font-weight:600;margin-bottom:6px}
-.tag-upright{background:rgba(0,200,100,.2);color:#50e8a0}
-.tag-reversed{background:rgba(255,80,80,.15);color:#ff8080}
-.shuffle-btn-wrap{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:100}
-.shuffle-btn{padding:14px 36px;border:none;border-radius:16px;background:linear-gradient(135deg,#ffd700,#ffaa00);color:#0c0a1e;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 24px rgba(255,215,0,.3);transition:all .2s;letter-spacing:1px}
-.shuffle-btn:active{transform:scale(.94);box-shadow:0 2px 12px rgba(255,215,0,.2)}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#3a2a6a;color:#e8dff5;padding:10px 20px;border-radius:12px;font-size:13px;opacity:0;transition:all .3s;z-index:200;pointer-events:none;white-space:nowrap;border:1px solid rgba(255,215,0,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0 16px 24px}
+.card{border-radius:14px;padding:14px;border:1px solid rgba(255,215,0,.2);background:linear-gradient(180deg,#1e1840 0%,#2a1f50 100%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.card .icon{font-size:36px}
+.card .number{font-size:11px;color:#ffd700;opacity:.6;letter-spacing:1px}
+.card .name{font-size:14px;font-weight:600;color:#f0e8ff;text-align:center}
+.card .meaning{font-size:11px;line-height:1.5;color:#c8bde8;text-align:center}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.card .tag{padding:3px 10px;border-radius:10px;font-size:10px;font-weight:600}
+.tag-up{background:rgba(0,200,100,.2);color:#50e8a0}
+.tag-rev{background:rgba(255,80,80,.15);color:#ff8080}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:#3a2a6a;color:#e8dff5;padding:10px 20px;border-radius:12px;font-size:13px;opacity:0;transition:all .3s;z-index:200;pointer-events:none;white-space:nowrap;border:1px solid rgba(255,215,0,.15)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.hidden{display:none}
-@media(max-width:400px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{height:230px}.card-front .card-name{font-size:13px}.card-front .card-icon{font-size:32px}}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr);padding:0 32px 80px}.header h1{font-size:28px}}
+@media(max-width:400px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr);padding:0 32px 24px}.header h1{font-size:28px}}
 </style>
 </head>
 <body>
 
 <div class="header">
   <h1>MAJOR ARCANA 22</h1>
-  <p>เปิดไพ่ยิปซี 22 ใบแห่งโชคชะตา</p>
+  <p>ไพ่ยิปซี 22 ใบแห่งโชคชะตา</p>
 </div>
 
 <div class="share-bar">
@@ -75,59 +62,48 @@ body{font-family:-apple-system,'Segoe UI',sans-serif;background:linear-gradient(
 
 <div class="grid" id="grid"></div>
 
-<div class="shuffle-btn-wrap">
-  <button class="shuffle-btn" onclick="shuffleAll()">🔀 สับไพ่</button>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 const cards=[
-{num:0,name:"The Fool",icon:"🃏",meaning:"จุดเริ่มต้นใหม่ ความเชื่อมั่น การผจญภัย ความไร้เดียงสา",upright:"จุดเริ่มต้นใหม่",reversed:"ความประมาท"},
-{num:1,name:"The Magician",icon:"✨",meaning:"พลัง ความสามารถ ความคิดสร้างสรรค์ การลงมือทำ",upright:"ความสำเร็จ",reversed:"การใช้พลังในทางผิด"},
-{num:2,name:"The High Priestess",icon:"🌙",meaning:"สัญชาตญาณ ความลับ จิตใต้สำนึก ความรู้ภายใน",upright:" intuition",reversed:"ความลับที่ถูกเปิดเผย"},
-{num:3,name:"The Empress",icon:"🌿",meaning:"ความอุดมสมบูรณ์ ความเป็นแม่ ความงาม ธรรมชาติ",upright:"ความเจริญงอกงาม",reversed:"การพึ่งพามากเกินไป"},
-{num:4,name:"The Emperor",icon:"👑",meaning:"อำนาจ ความมั่นคง โครงสร้าง ความเป็นผู้นำ",upright:"อำนาจและ秩序",reversed:"การใช้อำนาจเกินขอบเขต"},
-{num:5,name:"The Hierophant",icon:"📿",meaning:"ประเพณี ความรู้ จิตวิญญาณ การสั่งสอน",upright:" wisdom",reversed:"การยึดติดกับกรอบ"},
-{num:6,name:"The Lovers",icon:"💞",meaning:"ความรัก การเลือก ความสัมพันธ์ ความสามัคคี",upright:"รักแท้",reversed:"ความขัดแย้ง"},
-{num:7,name:"The Chariot",icon:"⚔️",meaning:"ชัยชนะ ความมุ่งมั่น 意志 การควบคุม",upright:"ชัยชนะ",reversed:"ขาดทิศทาง"},
-{num:8,name:"Strength",icon:"🦁",meaning:"ความกล้าหาญ ความอดทน พลังภายใน ความเมตตา",upright:"ความเข้มแข็ง",reversed:"ความอ่อนแอ"},
-{num:9,name:"The Hermit",icon:"🏮",meaning:"การแสวงหา ความสันโดษ การตื่นรู้  introspection",upright:"การค้นพบตนเอง",reversed:"ความโดดเดี่ยว"},
-{num:10,name:"Wheel of Fortune",icon:"🎡",meaning:"โชคชะตา การเปลี่ยนแปลง วัฏจักร โอกาส",upright:"โชคลาภ",reversed:"โชคร้าย"},
-{num:11,name:"Justice",icon:"⚖️",meaning:"ความยุติธรรม ความจริง ความสมดุล Karma",upright:"ความยุติธรรม",reversed:"ความอยุติธรรม"},
+{num:0,name:"The Fool",icon:"🃏",meaning:"จุดเริ่มต้นใหม่ ความเชื่อมั่น การผจญภัย",upright:"จุดเริ่มต้นใหม่",reversed:"ความประมาท"},
+{num:1,name:"The Magician",icon:"✨",meaning:"พลัง ความสามารถ ความคิดสร้างสรรค์",upright:"ความสำเร็จ",reversed:"การใช้พลังในทางผิด"},
+{num:2,name:"The High Priestess",icon:"🌙",meaning:"สัญชาตญาณ ความลับ จิตใต้สำนึก",upright:" intuition",reversed:"ความลับที่ถูกเปิดเผย"},
+{num:3,name:"The Empress",icon:"🌿",meaning:"ความอุดมสมบูรณ์ ความเป็นแม่ ความงาม",upright:"ความเจริญงอกงาม",reversed:"การพึ่งพามากเกินไป"},
+{num:4,name:"The Emperor",icon:"👑",meaning:"อำนาจ ความมั่นคง โครงสร้าง",upright:"อำนาจและ秩序",reversed:"การใช้อำนาจเกินขอบเขต"},
+{num:5,name:"The Hierophant",icon:"📿",meaning:"ประเพณี ความรู้ จิตวิญญาณ",upright:" wisdom",reversed:"การยึดติดกับกรอบ"},
+{num:6,name:"The Lovers",icon:"💞",meaning:"ความรัก การเลือก ความสัมพันธ์",upright:"รักแท้",reversed:"ความขัดแย้ง"},
+{num:7,name:"The Chariot",icon:"⚔️",meaning:"ชัยชนะ ความมุ่งมั่น การควบคุม",upright:"ชัยชนะ",reversed:"ขาดทิศทาง"},
+{num:8,name:"Strength",icon:"🦁",meaning:"ความกล้าหาญ ความอดทน พลังภายใน",upright:"ความเข้มแข็ง",reversed:"ความอ่อนแอ"},
+{num:9,name:"The Hermit",icon:"🏮",meaning:"การแสวงหา ความสันโดษ การตื่นรู้",upright:"การค้นพบตนเอง",reversed:"ความโดดเดี่ยว"},
+{num:10,name:"Wheel of Fortune",icon:"🎡",meaning:"โชคชะตา การเปลี่ยนแปลง วัฏจักร",upright:"โชคลาภ",reversed:"โชคร้าย"},
+{num:11,name:"Justice",icon:"⚖️",meaning:"ความยุติธรรม ความจริง ความสมดุล",upright:"ความยุติธรรม",reversed:"ความอยุติธรรม"},
 {num:12,name:"The Hanged Man",icon:"🪢",meaning:"การยอมจำนน มุมมองใหม่ การรอคอย",upright:"การปล่อยวาง",reversed:"การดื้อรั้น"},
 {num:13,name:"Death",icon:"💀",meaning:"การสิ้นสุด การเปลี่ยนแปลง การเกิดใหม่",upright:"การเปลี่ยนแปลง",reversed:"การต่อต้านการเปลี่ยนแปลง"},
-{num:14,name:"Temperance",icon:"⚗️",meaning:"ความสมดุล ความพอดี ความอดทน การกลมกลืน",upright:"สมดุล",reversed:"ความไม่สมดุล"},
-{num:15,name:"The Devil",icon:"😈",meaning:"การผูกมัด กิเลส ตัณหา ความหลง",upright:"การปลดปล่อย",reversed:"การถูกกักขัง"},
+{num:14,name:"Temperance",icon:"⚗️",meaning:"ความสมดุล ความพอดี ความอดทน",upright:"สมดุล",reversed:"ความไม่สมดุล"},
+{num:15,name:"The Devil",icon:"😈",meaning:"การผูกมัด กิเลส ตัณหา",upright:"การปลดปล่อย",reversed:"การถูกกักขัง"},
 {num:16,name:"The Tower",icon:"🗼",meaning:"การล่มสลาย ความวุ่นวาย การเปิดเผย",upright:"การพังทลาย",reversed:"การหลีกเลี่ยงหายนะ"},
-{num:17,name:"The Star",icon:"⭐",meaning:"ความหวัง แรงบันดาลใจ ความสงบ การรักษา",upright:"ความหวัง",reversed:"ความสิ้นหวัง"},
-{num:18,name:"The Moon",icon:"🌕",meaning:"ภาพลวงตา ความกลัว จินตนาการ จิตใต้สำนึก",upright:" intuition",reversed:"การหลอกลวง"},
-{num:19,name:"The Sun",icon:"☀️",meaning:"ความสำเร็จ ความสุข ความอบอุ่น ชีวิต",upright:"ความสุข",reversed:"ความสุขที่ถูกบดบัง"},
-{num:20,name:"Judgement",icon:"📯",meaning:"การตัดสิน การฟื้นคืน การเรียกหา จุดเปลี่ยน",upright:"การฟื้นคืน",reversed:"การปฏิเสธ"},
-{num:21,name:"The World",icon:"🌍",meaning:"ความสมบูรณ์ ความสำเร็จ การเดินทาง ความครบวงจร",upright:"สมบูรณ์แบบ",reversed:"ความไม่สมบูรณ์"}
+{num:17,name:"The Star",icon:"⭐",meaning:"ความหวัง แรงบันดาลใจ ความสงบ",upright:"ความหวัง",reversed:"ความสิ้นหวัง"},
+{num:18,name:"The Moon",icon:"🌕",meaning:"ภาพลวงตา ความกลัว จินตนาการ",upright:" intuition",reversed:"การหลอกลวง"},
+{num:19,name:"The Sun",icon:"☀️",meaning:"ความสำเร็จ ความสุข ความอบอุ่น",upright:"ความสุข",reversed:"ความสุขที่ถูกบดบัง"},
+{num:20,name:"Judgement",icon:"📯",meaning:"การตัดสิน การฟื้นคืน จุดเปลี่ยน",upright:"การฟื้นคืน",reversed:"การปฏิเสธ"},
+{num:21,name:"The World",icon:"🌍",meaning:"ความสมบูรณ์ ความสำเร็จ การเดินทาง",upright:"สมบูรณ์แบบ",reversed:"ความไม่สมบูรณ์"}
 ];
 
-const cats=["ทั้งหมด","0-7","8-14","15-21","อัปไรต์","รีเวิร์ส"];
+const cats=["ทั้งหมด","0-7","8-14","15-21"];
 let currentCat="ทั้งหมด";
 
 function render(cardList){
   const grid=document.getElementById('grid');
   grid.innerHTML=cardList.map(c=>`
-    <div class="card" onclick="flipCard(this)" data-num="${c.num}">
-      <div class="card-inner">
-        <div class="card-front">
-          <div class="card-icon">${c.icon}</div>
-          <div class="number">${c.num === 0 ? '0' : c.num}</div>
-          <div class="card-name">${c.name}</div>
-        </div>
-        <div class="card-back">
-          <div style="font-size:10px;color:#ffd700;opacity:.7;margin-bottom:4px">${c.name}</div>
-          <div class="meaning">${c.meaning}</div>
-          <div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center">
-            <span class="meaning-tag tag-upright">▲ ${c.upright}</span>
-            <span class="meaning-tag tag-reversed">▼ ${c.reversed}</span>
-          </div>
-        </div>
+    <div class="card">
+      <div class="icon">${c.icon}</div>
+      <div class="number">${c.num === 0 ? '0' : c.num}</div>
+      <div class="name">${c.name}</div>
+      <div class="meaning">${c.meaning}</div>
+      <div class="tags">
+        <span class="tag tag-up">▲ ${c.upright}</span>
+        <span class="tag tag-rev">▼ ${c.reversed}</span>
       </div>
     </div>
   `).join('');
@@ -150,50 +126,24 @@ function setCat(cat){
   filterCards();
 }
 
-function flipCard(el){
-  el.classList.toggle('flipped');
-}
-
-function shuffleAll(){
-  const order=cards.map((_,i)=>i);
-  for(let i=order.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [order[i],order[j]]=[order[j],order[i]];
-  }
-  const shuffled=order.map(i=>cards[i]);
-  render(shuffled);
-  document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));
-  showToast('🔀 สับไพ่แล้ว! เปิดดูคำทำนายได้เลย');
-}
-
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2000);
-}
-
 function copyLink(){
+  const t=document.getElementById('toast');
   if(navigator.clipboard){
-    navigator.clipboard.writeText(location.href).then(()=>showToast('✅ คัดลอกลิงก์แล้ว! ส่งให้เพื่อนได้เลย'));
+    navigator.clipboard.writeText(location.href).then(()=>{t.textContent='✅ คัดลอกลิงก์แล้ว!';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)});
   }else{
-    const ta=document.createElement('textarea');
-    ta.value=location.href;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
-    showToast('✅ คัดลอกลิงก์แล้ว!');
+    const ta=document.createElement('textarea');ta.value=location.href;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    t.textContent='✅ คัดลอกลิงก์แล้ว!';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);
   }
 }
 
 function shareLine(){
   const url=encodeURIComponent(location.href);
-  const text=encodeURIComponent('🔮 Major Arcana 22 - เปิดไพ่ยิปซีดูดวง');
+  const text=encodeURIComponent('🔮 Major Arcana 22 - รวมไพ่ยิปซี 22 ใบ');
   window.open(`https://line.me/R/msg/text/?${text}%20${url}`,'_blank');
 }
 
-// init
-function initCats(){
-  const container=document.getElementById('categories');
-  container.innerHTML=cats.map(c=>`<button class="cat-btn ${c==='ทั้งหมด'?'active':''}" data-cat="${c}" onclick="setCat('${c}')">${c}</button>`).join('');
-}
-initCats();
+const container=document.getElementById('categories');
+container.innerHTML=cats.map(c=>`<button class="cat-btn ${c==='ทั้งหมด'?'active':''}" data-cat="${c}" onclick="setCat('${c}')">${c}</button>`).join('');
 render(cards);
 </script>
 </body>
